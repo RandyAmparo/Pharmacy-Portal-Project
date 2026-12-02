@@ -5,12 +5,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Patient History — Student TODO | Pharmacy Portal 2.0</title>
+    <title>Patient History | Pharmacy Portal 2.0</title>
 </head>
 
 <body>
     <header>
-        <h1>Patient History — Student TODO</h1>
+        <h1>Patient History</h1>
         <nav><a href="index.php">Home</a> | <a href="index.php?action=addPrescription">Add Prescription</a> | <a
                 href="index.php?action=viewPrescription">View Prescriptions</a> | <a
                 href="index.php?action=viewInventory">Inventory</a></nav>

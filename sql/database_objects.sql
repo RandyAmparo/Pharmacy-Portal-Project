@@ -1,35 +1,3 @@
--- Pharmacy Portal 2.0: additional database objects
--- Fresh installation: run schema.sql, seed.sql, then database_objects.sql.
--- Existing original database: back up first. If the migration has not
--- already been applied, remove the /* and */ around Section 1 and run once.
--- If schema.sql was used or the migration already ran, leave Section 1 commented.
-USE pharmacy_portal_db;
-
--- SECTION 1: OPTIONAL EXISTING DATABASE MIGRATION
-/*
--- Optional migration for the ORIGINAL exported database only.
--- Back up your database first. Run once; do not run after schema.sql.
-USE pharmacy_portal_db;
-ALTER TABLE users MODIFY userId INT NOT NULL AUTO_INCREMENT;
-ALTER TABLE medications MODIFY medicationId INT NOT NULL AUTO_INCREMENT;
-ALTER TABLE prescriptions MODIFY prescriptionId INT NOT NULL AUTO_INCREMENT,
-    ADD CONSTRAINT chk_prescription_quantity CHECK (quantity > 0),
-    ADD CONSTRAINT chk_refill_count CHECK (refillCount >= 0);
-ALTER TABLE inventory MODIFY inventoryId INT NOT NULL AUTO_INCREMENT,
-    ADD UNIQUE KEY uq_inventory_medication (medicationId),
-    ADD CONSTRAINT chk_inventory_quantity CHECK (quantityAvailable >= 0);
-ALTER TABLE sales MODIFY saleId INT NOT NULL AUTO_INCREMENT,
-    ADD CONSTRAINT chk_sale_quantity CHECK (quantitySold > 0),
-    ADD CONSTRAINT chk_sale_amount CHECK (saleAmount >= 0);
--- Match the NOT NULL requirements of the fresh schema.
-ALTER TABLE prescriptions MODIFY prescribedDate DATE NOT NULL,
-    MODIFY refillCount INT NOT NULL DEFAULT 0;
-ALTER TABLE sales MODIFY saleDate DATE NOT NULL,
-    MODIFY saleAmount DECIMAL(10,2) NOT NULL;
--- No data deleted. Remove or anonymize any real patient data separately.
-*/
-
--- SECTION 2: VIEWS
 USE pharmacy_portal_db;
 
 -- Required medication inventory view.
@@ -48,7 +16,6 @@ INNER JOIN users AS u ON p.userId = u.userId
 INNER JOIN medications AS m ON p.medicationId = m.medicationId
 WHERE u.userType = 'patient';
 
--- SECTION 3: STORED PROCEDURES
 USE pharmacy_portal_db;
 DELIMITER //
 

@@ -1,10 +1,5 @@
 <?php
-/**
- * CIS 344 — Pharmacy Portal 2.0 (STUDENT STARTER)
- * Controller / routing layer. Complete the marked TODO actions.
- * The original project's templates are NOT included in these two PHP files.
- * Keep or create the referenced templates as part of your implementation.
- */
+
 
 require_once __DIR__ . '/PharmacyDatabase.php';
 

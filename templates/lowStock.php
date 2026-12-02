@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Low Stock — Student TODO | Pharmacy Portal 2.0</title>
+    <title>Low Stock | Pharmacy Portal 2.0</title>
 </head>
 
 <body>

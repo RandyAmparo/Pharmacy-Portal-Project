@@ -1,19 +1,11 @@
 <?php
-/**
- * CIS 344 — Pharmacy Portal 2.0 (STUDENT STARTER)
- * Database access layer. Complete the marked TODO methods.
- * Expected tables: Users, Medications, Prescriptions, Inventory, Sales.
- * Expected view: MedicationInventoryView.
- * Uses the schema from the project handout; no real patient information.
- */
 class PharmacyDatabase
 {
     private mysqli $connection;
 
     public function __construct()
     {
-        // Set these environment variables, or replace the defaults locally.
-        // Never commit real credentials to a public repository.
+        
         $host = getenv('PHARMACY_DB_HOST') ?: 'localhost';
         $port = (int) (getenv('PHARMACY_DB_PORT') ?: 3306);
         $name = getenv('PHARMACY_DB_NAME') ?: 'pharmacy_portal_db';
