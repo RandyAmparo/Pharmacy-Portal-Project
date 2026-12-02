@@ -1,4 +1,3 @@
--- Run on a new database, not over existing tables.
 CREATE DATABASE IF NOT EXISTS pharmacy_portal_db;
 USE pharmacy_portal_db;
 
