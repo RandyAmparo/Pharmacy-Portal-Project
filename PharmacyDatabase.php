@@ -65,16 +65,20 @@ class PharmacyDatabase
 
         $patientId = $patient['userId'];
         // TODO: Check that the medication exists.
-         $stmt->bind_param("i", $medicationId);
-         $stmt->execute();
+         // TODO: Check that the medication exists.
+            $stmt = $this->connection->prepare(
+                "SELECT medicationId FROM Medications WHERE medicationId = ?"
+            );
 
-             $medication = $stmt->get_result()->fetch_assoc();
-             $stmt->close();
+            $stmt->bind_param("i", $medicationId);
+            $stmt->execute();
 
-         if (!$medication) {
-             throw new Exception("Medication not found.");
-             }
+            $medication = $stmt->get_result()->fetch_assoc();
+            $stmt->close();
 
+            if (!$medication) {
+                throw new Exception("Medication not found.");
+            }
         // TODO: Insert using a prepared statement. Include prescribedDate
         //       (required by the original schema), e.g. NOW()
             $stmt = $this->connection->prepare("INSERT INTO Prescriptions 
