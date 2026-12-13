@@ -1,4 +1,3 @@
-<link rel="stylesheet" href="styles.css">
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Low Stock | Pharmacy Portal 2.0</title>
+    <link rel="stylesheet" href="/Pharmacy_Project/styles.css">
 </head>
 
 <body>
